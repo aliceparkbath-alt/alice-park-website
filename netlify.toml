@@ -1,0 +1,22 @@
+# Netlify settings for alicepark.co.uk
+# Plain static site: no build step, publish the repo root.
+
+[build]
+  publish = "."
+
+# The printed allergen QR codes point at /allergens.
+# Until there's a dedicated allergens page, send people to the menu.
+[[redirects]]
+  from = "/allergens"
+  to = "/#menu"
+  status = 302
+
+[[headers]]
+  for = "/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
