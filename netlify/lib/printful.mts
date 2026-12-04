@@ -85,11 +85,11 @@ export function spot(p: any, design: string, colour: string, size: string, site:
     return { placement: "default", url: `${site}/brand/canvas/${d}-${colour === "white" ? "white" : "black"}-${k}.jpg`, ratio: r, maxW: 1, maxH: 1, cx: 0.5, top: "mid" };
   }
   switch (p.shape) {
-    case "cap": return { placement: "embroidery_front", url, ratio, maxW: 0.62, maxH: 0.9, cx: 0.5, top: "mid", threads: true };
+    case "cap": return { placement: "embroidery_front_large", url, ratio, maxW: 0.62, maxH: 0.9, cx: 0.5, top: "mid", threads: true };
     case "beanie": return { placement: "embroidery_front", url, ratio, maxW: 0.5, maxH: 0.9, cx: 0.5, top: "mid", threads: true };
-    case "gilet": return { placement: "front", url, ratio, maxW: 0.2, maxH: 0.16, cx: 0.7, top: 0.12 };
+    case "gilet": return { placement: "embroidery_chest_right", url, ratio, maxW: 0.92, maxH: 0.92, cx: 0.5, top: "mid", threads: true };
     case "mug": case "enamel": case "travel": return { placement: "default", url, ratio, maxW: 0.4, maxH: 0.82, cx: 0.5, top: "mid" };
-    case "tote": return { placement: "front", url, ratio, maxW: 0.62, maxH: 0.5, cx: 0.5, top: 0.18 };
+    case "tote": return { placement: "embroidery_apparel_front", url, ratio, maxW: 0.92, maxH: 0.92, cx: 0.5, top: "mid", threads: true };
     default: {
       const w = design === "seal" ? 0.46 : design === "soul" ? 0.56 : 0.5;
       return { placement: "front", url, ratio, maxW: w, maxH: 0.5, cx: 0.5, top: 0.08 };
@@ -102,6 +102,10 @@ export function position(s: { maxW: number; maxH: number; cx: number; top: numbe
   const left = s.cx * a.w - width / 2;
   const top = s.top === "mid" ? (a.h - height) / 2 : s.top * a.h;
   return { area_width: a.w, area_height: a.h, width: Math.round(width), height: Math.round(height), top: Math.round(top), left: Math.round(left) };
+}
+// Printful's option name for the thread colours of each embroidery placement
+export function threadKey(placement: string) {
+  return ({ embroidery_front: "thread_colors", embroidery_front_large: "thread_colors_front_large", embroidery_chest_right: "thread_colors_chest_right", embroidery_apparel_front: "thread_colors_apparel" } as any)[placement] || "thread_colors";
 }
 export function threadsFor(design: string, colour: string) {
   return THREADS[design]?.[DARK.has(colour) ? "dark" : "light"] || [T.white];

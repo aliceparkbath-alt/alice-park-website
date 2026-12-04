@@ -4,7 +4,7 @@
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { PRODUCTS } from "../../shop/catalogue.mjs";
-import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, pfHeaders, DARK } from "../lib/printful.mts";
+import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, threadKey, pfHeaders, DARK } from "../lib/printful.mts";
 
 const json = (o: any, status = 200) => new Response(JSON.stringify(o, null, 1), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -53,7 +53,7 @@ export default async (req: Request) => {
         const body: any = { variant_ids: vids, format: "jpg", width: 1200, files: [{ placement: sp.placement, image_url: sp.url, position: pos }] };
         if (q("og")) body.option_groups = q("og")!.split("|");
         if (q("opt")) body.options = q("opt")!.split("|");
-        if (sp.threads) body.product_options = { [`thread_colors_${sp.placement}`]: threadsFor(d, cs[0]) };
+        if (sp.threads) body.product_options = { [threadKey(sp.placement)]: threadsFor(d, cs[0]) };
         if (q("raw")) Object.assign(body, JSON.parse(q("raw")!));
         const r = await fetch(`${PF}/mockup-generator/create-task/${p.pf}`, { method: "POST", headers: H, body: JSON.stringify(body) });
         const j = await r.json();

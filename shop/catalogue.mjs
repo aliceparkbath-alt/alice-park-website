@@ -43,8 +43,8 @@ export const PRODUCTS = [
     shape: "hoodie", designs: PRINT, colours: ["green", "black", "white", "grey"], sizes: ADULT, pf: 832, tags: ["organic"] },
   { id: "sweatshirt", name: "Oversized Organic Sweatshirt", blurb: "Stanley/Stella Radder. Roomy, relaxed and very soft.", price: 5000, cost: 3054, post: 519,
     shape: "sweat", designs: PRINT, colours: ["black", "white", "grey"], sizes: ADULT, pf: 822, tags: ["organic"] },
-  { id: "gilet", name: "The Sherpa Gilet", blurb: "Stanley/Stella sherpa vest. Warm, cosy, made for winter dog walks. Our statement piece.", price: 8500, cost: 4740, post: 1459,
-    shape: "gilet", designs: ["cup", "seal", "soul"], colours: ["black"], sizes: ["XS", ...ADULT, "3XL"], pf: 1707, tags: ["statement"] },
+  { id: "gilet", name: "The Sherpa Gilet", blurb: "Stanley/Stella sherpa vest with the cup embroidered on the chest. Warm, cosy, made for winter dog walks. Our statement piece.", price: 8500, cost: 4740, post: 1459,
+    shape: "gilet", designs: ["cup", "cupline"], colours: ["black"], sizes: ["XS", ...ADULT, "3XL"], pf: 1707, tags: ["statement", "embroidered"] },
   { id: "dad-hat", name: "Embroidered Dad Hat", blurb: "Yupoong classic, unstructured cotton cap, embroidered on the front.", price: 2800, cost: 1585, post: 339,
     shape: "cap", designs: EMB, colours: ["black", "white", "darkgrey"], sizes: ["One size"], pf: 206, tags: ["embroidered"] },
   { id: "beanie", name: "Cuffed Beanie", blurb: "Yupoong cuffed knit, embroidered on the cuff. Comes in spruce green.", price: 2500, cost: 1444, post: 339,
@@ -60,8 +60,8 @@ export const PRODUCTS = [
   { id: "canvas", name: "Canvas Wall Print", blurb: "Hand-stretched canvas on a solid wood frame, 3cm deep, ready to hang. SOUL or the Seal, big and bold.", price: 5500,
     prices: { "12″×12″": 5500, "16″×20″": 7500, "24″×36″": 12500 }, cost: 4995, post: 909,
     shape: "canvas", designs: ["soul", "seal"], colours: ["black", "white"], sizes: ["12″×12″", "16″×20″", "24″×36″"], pf: 3, tags: ["premium"] },
-  { id: "tote", name: "Organic Tote", blurb: "Stanley/Stella shopping bag, organic cotton. For the market, the beach, the book swap.", price: 2200, cost: 1230, post: 339,
-    shape: "tote", designs: PRINT, colours: ["black"], sizes: ["One size"], pf: 1641, tags: ["organic"] },
+  { id: "tote", name: "Organic Tote", blurb: "Stanley/Stella organic cotton shopping bag, embroidered. For the market, the beach, the book swap.", price: 2200, cost: 1230, post: 339,
+    shape: "tote", designs: EMB, colours: ["black"], sizes: ["One size"], pf: 1641, tags: ["organic", "embroidered"] },
 ];
 
 export const priceOf = (p, size) => (p.prices && p.prices[size]) || p.price;

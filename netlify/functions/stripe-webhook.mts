@@ -2,7 +2,7 @@
 // Orders go to Printful as DRAFTS unless PRINTFUL_CONFIRM=true, so the first few can be checked by eye.
 import type { Config } from "@netlify/functions";
 import { PRODUCTS } from "../../shop/catalogue.mjs";
-import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, pfHeaders } from "../lib/printful.mts";
+import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, threadKey, pfHeaders } from "../lib/printful.mts";
 
 async function verify(raw: string, header: string | null, secret: string) {
   if (!header) return false;
@@ -20,7 +20,7 @@ async function orderFiles(p: any, design: string, colour: string, size: string, 
   const info = await printfiles(p.pf, h);
   const pos = position(sp, areaFor(info, variantId, sp.placement));
   const out: any = { files: [{ type: sp.placement, url: sp.url, position: pos }] };
-  if (sp.threads) out.options = [{ id: "thread_colors", value: threadsFor(design, colour) }];
+  if (sp.threads) out.options = [{ id: threadKey(sp.placement), value: threadsFor(design, colour) }];
   return out;
 }
 
