@@ -253,7 +253,13 @@ const FILTERS = [["all","Everything"],["clothing","Clothing"],["hats","Hats"],["
 const group = (p) => p.shape==="canvas" ? "mugs" : ["cap","beanie"].includes(p.shape) ? "hats" : p.kids ? "kids" : ["mug","enamel","travel","tote"].includes(p.shape) ? "mugs" : "clothing";
 let filter = "all";
 let PHOTOS = {}; // real Printful photo mockups, when we have them
-const photos = (p, c, d) => PHOTOS[p.id]?.[d]?.[c] || [];
+// best shots first: people and lifestyle scenes, then clean front views
+function score(p, t) {
+  const mugLike = ["mug", "enamel", "travel"].includes(p.shape), side = /left|right/i.test(t) && !/front/i.test(t);
+  return (/lifestyle|wall|person/i.test(t) ? 3 : 0) + (/men's|women's|boy's|girl's/i.test(t) ? 2 : 0) + (/front/i.test(t) ? 1 : 0)
+    + (mugLike && side ? 3 : 0) - (!mugLike && side ? 4 : 0) - (mugLike && /^(default|.*front)$/i.test(t) ? 2 : 0);
+}
+const photos = (p, c, d) => (PHOTOS[p.id]?.[d]?.[c] || []).map((x, i) => [x, score(p, x.title) - i / 100]).sort((a, b) => b[1] - a[1]).map((a) => a[0]);
 function pic(p, s) {
   const list = photos(p, s.colour, s.design);
   if (!list.length) return mockup(p, s.colour, s.design);
