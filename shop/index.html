@@ -109,6 +109,11 @@ footer .travel{margin-top:14px;font-size:14px}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:28px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .pimg svg{display:block;width:100%;height:auto}
+.pimg .photo{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1ebe1}
+.thumbs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;opacity:.75}
+.thumbs button.on{border-color:var(--orange,#c8612b);opacity:1}
+.thumbs img{display:block;width:46px;height:46px;object-fit:cover;border-radius:7px}
 .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pbody h3{font-size:23px}
 .pbody .bl{color:var(--muted);font-size:14px;margin:0}
@@ -130,7 +135,7 @@ footer .travel{margin-top:14px;font-size:14px}
 .drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:14px;overflow:auto}
 .drawer h2{font-size:30px}
 .line{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
-.line svg{width:70px;height:auto;border-radius:10px}
+.line svg,.line img{width:70px;height:auto;border-radius:10px;display:block}
 .line small{color:var(--muted);display:block}
 .qty{display:flex;gap:6px;align-items:center;margin-top:4px}
 .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -247,6 +252,16 @@ let basket = store.get();
 const FILTERS = [["all","Everything"],["clothing","Clothing"],["hats","Hats"],["kids","Kids"],["mugs","Mugs, prints & more"]];
 const group = (p) => p.shape==="canvas" ? "mugs" : ["cap","beanie"].includes(p.shape) ? "hats" : p.kids ? "kids" : ["mug","enamel","travel","tote"].includes(p.shape) ? "mugs" : "clothing";
 let filter = "all";
+let PHOTOS = {}; // real Printful photo mockups, when we have them
+const photos = (p, c, d) => PHOTOS[p.id]?.[d]?.[c] || [];
+function pic(p, s) {
+  const list = photos(p, s.colour, s.design);
+  if (!list.length) return mockup(p, s.colour, s.design);
+  const i = Math.min(s.view || 0, list.length - 1);
+  const alt = `${p.name} in ${COLOURS[s.colour].label} with ${DESIGNS[s.design].label} design`;
+  return `<img class="photo" src="${list[i].src}" alt="${alt}" loading="lazy">` + (list.length > 1 ?
+    `<div class="thumbs">${list.slice(0, 6).map((x, j) => `<button type="button" class="${j===i?"on":""}" data-view="${j}" aria-label="Photo ${j+1}"><img src="${x.src}" alt="" loading="lazy"></button>`).join("")}</div>` : "");
+}
 
 function card(p) {
   const s = state[p.id] ||= { design: p.designs[0], colour: p.colours[0], size: p.sizes.length === 1 ? p.sizes[0] : "" };
@@ -254,7 +269,7 @@ function card(p) {
   const sizeSel = p.sizes.length === 1 ? `<span class="note" style="flex:1">${p.sizes[0]}</span>` :
     `<select data-size aria-label="Size"><option value="">Choose size</option>${p.sizes.map(z=>`<option${z===s.size?" selected":""}>${z}</option>`).join("")}</select>`;
   return `<article class="pcard" data-id="${p.id}">
-    <div class="pimg">${mockup(p, s.colour, s.design)}</div>
+    <div class="pimg">${pic(p, s)}</div>
     <div class="pbody">
       <div>${tags}</div>
       <h3>${p.name}</h3><p class="bl">${p.blurb}</p>
@@ -269,10 +284,11 @@ function render() {
 }
 document.getElementById("filters").addEventListener("click", e => { const b=e.target.closest("[data-f]"); if(!b) return; filter=b.dataset.f; render(); });
 document.getElementById("pgrid").addEventListener("click", e => {
-  const el = e.target.closest("[data-design],[data-colour],[data-add]"); if(!el) return;
+  const el = e.target.closest("[data-design],[data-colour],[data-add],[data-view]"); if(!el) return;
   const cardEl = el.closest(".pcard"), p = PRODUCTS.find(x=>x.id===cardEl.dataset.id), s = state[p.id];
-  if (el.dataset.design) s.design = el.dataset.design;
-  if (el.dataset.colour) s.colour = el.dataset.colour;
+  if (el.dataset.view) s.view = Number(el.dataset.view);
+  if (el.dataset.design) { s.design = el.dataset.design; s.view = 0; }
+  if (el.dataset.colour) { s.colour = el.dataset.colour; s.view = 0; }
   if (el.hasAttribute("data-add")) {
     const sel = cardEl.querySelector("[data-size]"); if (sel) s.size = sel.value;
     if (!s.size) { sel.focus(); sel.style.borderColor = "#c8612b"; return; }
@@ -294,7 +310,8 @@ function drawBasket() {
   const n = basket.reduce((t,l)=>t+l.qty,0);
   document.getElementById("basketBtn").textContent = `Basket (${n})`;
   document.getElementById("lines").innerHTML = basket.length ? basket.map((l,i)=>{ const p=PRODUCTS.find(x=>x.id===l.id);
-    return `<div class="line">${mockup(p,l.colour,l.design)}<div><b>${p.name}</b><small>${DESIGNS[l.design].label} · ${COLOURS[l.colour].label} · ${l.size}</small>
+    const ph = photos(p,l.colour,l.design)[0];
+    return `<div class="line">${ph ? `<img src="${ph.src}" alt="">` : mockup(p,l.colour,l.design)}<div><b>${p.name}</b><small>${DESIGNS[l.design].label} · ${COLOURS[l.colour].label} · ${l.size}</small>
     <div class="qty"><button type="button" data-q="${i}" data-d="-1">−</button>${l.qty}<button type="button" data-q="${i}" data-d="1">+</button></div></div><b>${money(priceOf(p,l.size)*l.qty)}</b></div>`; }).join("") : `<p class="note">Your basket is empty.</p>`;
   const t = totals();
   document.getElementById("sub").textContent = money(t.sub);
@@ -323,6 +340,7 @@ document.getElementById("checkout").onclick = async () => {
 if (new URLSearchParams(location.search).get("paid") === "1") { basket = []; store.set(basket);
   document.querySelector(".head .wrap").insertAdjacentHTML("afterbegin", `<div style="background:#c8612b;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:22px;font-weight:600">Thank you, your order is in! We'll email you a receipt now and tracking once it's posted. Printed &amp; posted in the UK.</div>`); }
 render(); drawBasket();
+fetch("/m/manifest.json").then(r => r.ok ? r.json() : {}).then(m => { PHOTOS = m || {}; if (Object.keys(PHOTOS).length) { render(); drawBasket(); } }).catch(() => {});
 
 document.getElementById("shopForm").addEventListener("submit", async e => {
   e.preventDefault(); const f=e.target, m=document.getElementById("shopMsg");

@@ -2,32 +2,7 @@
 // Orders go to Printful as DRAFTS unless PRINTFUL_CONFIRM=true, so the first few can be checked by eye.
 import type { Config } from "@netlify/functions";
 import { PRODUCTS } from "../../shop/catalogue.mjs";
-
-const PF = "https://api.printful.com";
-
-// Our colour keys -> Printful colour names (first match wins)
-const COLOUR_NAMES: Record<string, string[]> = {
-  black: ["Black"], white: ["White"], grey: ["Heather Grey", "Cool Heather Grey"], darkgrey: ["Dark Grey"],
-  green: ["Green Bay"], spruce: ["Spruce"],
-};
-// Printful embroidery thread palette (closest to our brand colours)
-const T = { white: "#FFFFFF", black: "#000000", grey: "#96A1A8", orange: "#E25C27", green: "#01784E" };
-const THREADS: Record<string, { light: string[]; dark: string[] }> = {
-  cup: { light: [T.green], dark: [T.white] },
-  soul: { light: [T.black, T.green, T.orange, T.grey], dark: [T.white, T.orange, T.grey] },
-  cupline: { light: [T.green, T.orange], dark: [T.white, T.orange] },
-  seal: { light: [T.green, T.black, T.orange], dark: [T.orange, T.white] },
-};
-const DARK = new Set(["black", "darkgrey", "green", "spruce", "grey"]);
-
-const ART: Record<string, string> = {
-  original: "d1-original", seal: "d2-seal", soul: "d3-soul",
-  cup: "emb-cup", cupline: "emb-cupline",
-};
-function artUrl(site: string, design: string, dark: boolean) {
-  if (design === "cup") return `${site}/brand/designs/emb-cup-${dark ? "white" : "green"}.png`;
-  return `${site}/brand/designs/${ART[design]}-${dark ? "dark" : "light"}.png`;
-}
+import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, pfHeaders } from "../lib/printful.mts";
 
 async function verify(raw: string, header: string | null, secret: string) {
   if (!header) return false;
@@ -40,51 +15,13 @@ async function verify(raw: string, header: string | null, secret: string) {
   return sig.includes(hex);
 }
 
-const variantCache = new Map<number, any[]>();
-async function variants(pfId: number) {
-  if (!variantCache.has(pfId)) {
-    const r = await fetch(`${PF}/products/${pfId}`);
-    const j = await r.json();
-    variantCache.set(pfId, j.result?.variants || []);
-  }
-  return variantCache.get(pfId)!;
-}
-const norm = (s: string) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
-async function pickVariant(p: any, colour: string, size: string) {
-  const vs = await variants(p.pf);
-  const ukOk = (v: any) => v.availability_status?.some((a: any) => a.region === "UK" && a.status === "in_stock");
-  const names = p.id === "mug" ? ["Orange"] : COLOUR_NAMES[colour] || [colour];
-  let pool = vs.filter((v: any) => !v.color || names.some((n) => norm(v.color) === norm(n)));
-  if (p.sizes.length > 1) pool = pool.filter((v: any) => norm(v.size) === norm(size));
-  const v = pool.find(ukOk) || pool[0];
-  if (!v) throw new Error(`No Printful variant for ${p.id} ${colour} ${size}`);
-  return v.id as number;
-}
-
-function files(p: any, design: string, colour: string, size: string, site: string) {
-  const dark = DARK.has(colour);
-  const url = artUrl(site, design, dark);
-  const area = { area_width: 1800, area_height: 2400 };
-  if (p.shape === "canvas") {
-    const k = size.startsWith("12") ? "sq" : size.startsWith("16") ? "45" : "23";
-    const d = design === "seal" ? "d2-seal" : "d3-soul";
-    return { files: [{ type: "default", url: `${site}/brand/canvas/${d}-${colour === "white" ? "white" : "black"}-${k}.jpg` }] };
-  }
-  switch (p.shape) {
-    case "cap": case "beanie":
-      return { files: [{ type: "embroidery_front", url }], options: [{ id: "thread_colors", value: THREADS[design]?.[dark ? "dark" : "light"] || [T.white] }] };
-    case "gilet":
-      return { files: [{ type: "front", url, position: { ...area, width: 460, height: 460, top: 260, left: 1080 } }] };
-    case "mug": case "enamel": case "travel":
-      return { files: [{ type: "default", url }] };
-    case "tote":
-      return { files: [{ type: "front", url, position: { ...area, width: 1200, height: 1200, top: 500, left: 300 } }] };
-    default: {
-      const w = design === "seal" ? 1050 : 1150;
-      return { files: [{ type: "front", url, position: { ...area, width: w, height: w, top: 220, left: (1800 - w) / 2 } }] };
-    }
-  }
+async function orderFiles(p: any, design: string, colour: string, size: string, site: string, variantId: number, h: Record<string, string>) {
+  const sp = spot(p, design, colour, size, site);
+  const info = await printfiles(p.pf, h);
+  const pos = position(sp, areaFor(info, variantId, sp.placement));
+  const out: any = { files: [{ type: sp.placement, url: sp.url, position: pos }] };
+  if (sp.threads) out.options = [{ id: "thread_colors", value: threadsFor(design, colour) }];
+  return out;
 }
 
 export default async (req: Request) => {
@@ -104,13 +41,15 @@ export default async (req: Request) => {
   const ship = s.collected_information?.shipping_details || s.shipping_details || {};
   const addr = ship.address || s.customer_details?.address || {};
 
+  const H = pfHeaders(pfToken, Netlify.env.get("PRINTFUL_STORE_ID"));
   try {
     const items = [];
     for (const entry of cart.split(";").filter(Boolean)) {
       const [id, design, colour, size, qty] = entry.split(":");
       const p = PRODUCTS.find((x) => x.id === id);
       if (!p) throw new Error(`Unknown product ${id}`);
-      items.push({ variant_id: await pickVariant(p, colour, size), quantity: Number(qty) || 1, name: p.name, ...files(p, design, colour, size, site) });
+      const vid = await pickVariant(p, colour, size);
+      items.push({ variant_id: vid, quantity: Number(qty) || 1, name: p.name, ...(await orderFiles(p, design, colour, size, site, vid, H)) });
     }
     const order = {
       external_id: String(s.id).replace(/[^A-Za-z0-9_-]/g, "").slice(-32),
@@ -125,9 +64,7 @@ export default async (req: Request) => {
       packing_slip: { email: "hello@alicepark.co.uk", message: "Thank you for supporting Alice Park Café, the café with soul. Printed & posted in the UK." },
     };
     const confirm = Netlify.env.get("PRINTFUL_CONFIRM") === "true";
-    const headers: Record<string, string> = { Authorization: `Bearer ${pfToken}`, "Content-Type": "application/json" };
-    const storeId = Netlify.env.get("PRINTFUL_STORE_ID");
-    if (storeId) headers["X-PF-Store-Id"] = storeId;
+    const headers = H;
     const r = await fetch(`${PF}/orders${confirm ? "?confirm=true" : ""}`, { method: "POST", headers, body: JSON.stringify(order) });
     const j = await r.json();
     if (!r.ok) {
