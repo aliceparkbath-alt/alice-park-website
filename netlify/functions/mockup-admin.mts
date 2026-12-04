@@ -14,7 +14,7 @@ export default async (req: Request) => {
   const H = pfHeaders(token, Netlify.env.get("PRINTFUL_STORE_ID"));
   const u = new URL(req.url), q = (k: string) => u.searchParams.get(k);
   const site = Netlify.env.get("SITE_URL") || u.origin;
-  const store = getStore("mockups");
+  const store = getStore({ name: "mockups", consistency: "strong" });
   const a = q("a");
 
   if (a === "manifest") return json((await store.get("manifest", { type: "json" })) || {});
@@ -80,7 +80,7 @@ export default async (req: Request) => {
         const colour = meta.byVariant[vid];
         if (!colour) continue;
         items.push({ colour, url: m.mockup_url, title: m.placement });
-        for (const e of (m.extra || []).slice(0, maxExtra)) items.push({ colour, url: e.url, title: e.title || e.option });
+        for (const e of (m.extra || []).slice(0, maxExtra)) items.push({ colour, url: e.url, title: [e.option_group, e.title || e.option].filter(Boolean).join(" · ") });
       }
       const manifest: any = (await store.get("manifest", { type: "json" })) || {};
       const start = Date.now();
