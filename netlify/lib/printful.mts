@@ -88,7 +88,11 @@ export function spot(p: any, design: string, colour: string, size: string, site:
     case "cap": return { placement: "embroidery_front_large", url, ratio, maxW: 0.62, maxH: 0.9, cx: 0.5, top: "mid", threads: true };
     case "beanie": return { placement: "embroidery_front", url, ratio, maxW: 0.5, maxH: 0.9, cx: 0.5, top: "mid", threads: true };
     case "gilet": return { placement: "embroidery_chest_right", url, ratio, maxW: 0.92, maxH: 0.92, cx: 0.5, top: "mid", threads: true };
-    case "mug": case "enamel": case "travel": return { placement: "default", url, ratio, maxW: 0.4, maxH: 0.82, cx: 0.5, top: "mid" };
+    case "mug": case "enamel": case "travel": {
+      // wraparound file with the design on both sides of the mug
+      const wrap: any = { mug: 2700 / 1050, enamel: 2400 / 720, travel: 2700 / 1140 };
+      return { placement: "default", url: `${site}/brand/wrap/${design}-${p.shape}.png`, ratio: wrap[p.shape], maxW: 1, maxH: 1, cx: 0.5, top: "mid" };
+    }
     case "tote": return { placement: "embroidery_apparel_front", url, ratio, maxW: 0.92, maxH: 0.92, cx: 0.5, top: "mid", threads: true };
     default: {
       const w = design === "seal" ? 0.46 : design === "soul" ? 0.56 : 0.5;

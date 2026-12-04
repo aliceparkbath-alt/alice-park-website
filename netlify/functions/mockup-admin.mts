@@ -80,7 +80,7 @@ export default async (req: Request) => {
         const colour = meta.byVariant[vid];
         if (!colour) continue;
         items.push({ colour, url: m.mockup_url, title: m.placement });
-        for (const e of (m.extra || []).slice(0, maxExtra)) items.push({ colour, url: e.url, title: [e.option_group, e.title || e.option].filter(Boolean).join(" · ") });
+        for (const e of (m.extra || []).filter((e: any) => !/back/i.test(e.option || e.title || "")).slice(0, maxExtra)) items.push({ colour, url: e.url, title: [e.option_group, e.title || e.option].filter(Boolean).join(" · ") });
       }
       const manifest: any = (await store.get("manifest", { type: "json" })) || {};
       const start = Date.now();
