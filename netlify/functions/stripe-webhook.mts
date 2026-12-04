@@ -1,6 +1,7 @@
 // POST /api/stripe-webhook: Stripe tells us a checkout was paid; we send the order to Printful.
 // Orders go to Printful as DRAFTS unless PRINTFUL_CONFIRM=true, so the first few can be checked by eye.
 import type { Config } from "@netlify/functions";
+import { getStore } from "@netlify/blobs";
 import { PRODUCTS } from "../../shop/catalogue.mjs";
 import { PF, pickVariant, printfiles, areaFor, spot, position, threadsFor, threadKey, pfHeaders } from "../lib/printful.mts";
 
@@ -25,7 +26,9 @@ async function orderFiles(p: any, design: string, colour: string, size: string, 
 }
 
 export default async (req: Request) => {
-  const secret = Netlify.env.get("STRIPE_WEBHOOK_SECRET");
+  // signing secret: set by hand in Netlify, or saved automatically by /api/stripe-setup
+  const saved: any = await getStore({ name: "config", consistency: "strong" }).get("stripe-webhook", { type: "json" }).catch(() => null);
+  const secret = Netlify.env.get("STRIPE_WEBHOOK_SECRET") || saved?.secret;
   const pfToken = Netlify.env.get("PRINTFUL_TOKEN");
   if (!secret || !pfToken) return new Response("Not configured", { status: 503 });
 
