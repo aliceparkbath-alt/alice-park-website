@@ -57,9 +57,13 @@ export const PRODUCTS = [
     shape: "enamel", designs: PRINT, colours: ["white"], sizes: ["12oz"], pf: 407, tags: [] },
   { id: "travel-mug", name: "Insulated Travel Mug", blurb: "Stainless steel with a handle. Keeps your flat white hot round the park.", price: 3000, cost: 1897, post: 509,
     shape: "travel", designs: PRINT, colours: ["white"], sizes: ["One size"], pf: 663, tags: [] },
+  { id: "canvas", name: "Canvas Wall Print", blurb: "Hand-stretched canvas on a solid wood frame, 3cm deep, ready to hang. SOUL or the Seal, big and bold.", price: 5500,
+    prices: { "12″×12″": 5500, "16″×20″": 7500, "24″×36″": 12500 }, cost: 4995, post: 909,
+    shape: "canvas", designs: ["soul", "seal"], colours: ["black", "white"], sizes: ["12″×12″", "16″×20″", "24″×36″"], pf: 3, tags: ["premium"] },
   { id: "tote", name: "Organic Tote", blurb: "Stanley/Stella shopping bag, organic cotton. For the market, the beach, the book swap.", price: 2200, cost: 1230, post: 339,
     shape: "tote", designs: PRINT, colours: ["black"], sizes: ["One size"], pf: 1641, tags: ["organic"] },
 ];
 
+export const priceOf = (p, size) => (p.prices && p.prices[size]) || p.price;
 export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 export const money = (p) => "£" + (p / 100).toFixed(p % 100 ? 2 : 0);

@@ -237,15 +237,15 @@ footer .travel{margin-top:14px;font-size:14px}
 </div>
 
 <script type="module">
-import { PRODUCTS, COLOURS, DESIGNS, DELIVERY, money } from "/shop/catalogue.mjs";
+import { PRODUCTS, COLOURS, DESIGNS, DELIVERY, money, priceOf } from "/shop/catalogue.mjs";
 import { mockup } from "/shop/mockups.mjs";
 
 const state = {}; // per product: {design, colour, size}
 const store = { get(){ try{return JSON.parse(localStorage.getItem("ap-basket")||"[]")}catch{return []} }, set(v){ try{localStorage.setItem("ap-basket",JSON.stringify(v))}catch{} } };
 let basket = store.get();
 
-const FILTERS = [["all","Everything"],["clothing","Clothing"],["hats","Hats"],["kids","Kids"],["mugs","Mugs & more"]];
-const group = (p) => ["cap","beanie"].includes(p.shape) ? "hats" : p.kids ? "kids" : ["mug","enamel","travel","tote"].includes(p.shape) ? "mugs" : "clothing";
+const FILTERS = [["all","Everything"],["clothing","Clothing"],["hats","Hats"],["kids","Kids"],["mugs","Mugs, prints & more"]];
+const group = (p) => p.shape==="canvas" ? "mugs" : ["cap","beanie"].includes(p.shape) ? "hats" : p.kids ? "kids" : ["mug","enamel","travel","tote"].includes(p.shape) ? "mugs" : "clothing";
 let filter = "all";
 
 function card(p) {
@@ -260,7 +260,7 @@ function card(p) {
       <h3>${p.name}</h3><p class="bl">${p.blurb}</p>
       <span class="lbl">Design</span><div class="chips">${p.designs.map(d=>`<button type="button" class="chip${d===s.design?" on":""}" data-design="${d}">${DESIGNS[d].label}</button>`).join("")}</div>
       ${p.colours.length>1?`<span class="lbl">Colour: ${COLOURS[s.colour].label}</span><div class="chips">${p.colours.map(c=>`<button type="button" class="sw${c===s.colour?" on":""}" data-colour="${c}" style="background:${COLOURS[c].hex}" aria-label="${COLOURS[c].label}"></button>`).join("")}</div>`:""}
-      <div class="buyrow"><span class="price">${money(p.price)}</span>${sizeSel}<button type="button" class="btn btn-dark" data-add style="padding:12px 18px">Add</button></div>
+      <div class="buyrow"><span class="price">${p.prices ? (s.size ? money(priceOf(p,s.size)) : "from "+money(p.price)) : money(p.price)}</span>${sizeSel}<button type="button" class="btn btn-dark" data-add style="padding:12px 18px">Add</button></div>
     </div></article>`;
 }
 function render() {
@@ -283,10 +283,10 @@ document.getElementById("pgrid").addEventListener("click", e => {
   const sel = cardEl.querySelector("[data-size]"); if (sel) s.size = sel.value;
   cardEl.outerHTML = card(p);
 });
-document.getElementById("pgrid").addEventListener("change", e => { if(e.target.matches("[data-size]")){ const p=PRODUCTS.find(x=>x.id===e.target.closest(".pcard").dataset.id); state[p.id].size=e.target.value; e.target.style.borderColor=""; } });
+document.getElementById("pgrid").addEventListener("change", e => { if(e.target.matches("[data-size]")){ const c=e.target.closest(".pcard"), p=PRODUCTS.find(x=>x.id===c.dataset.id); state[p.id].size=e.target.value; e.target.style.borderColor=""; if(p.prices){ c.outerHTML=card(p); } } });
 
 function totals() {
-  const sub = basket.reduce((t,l)=>t + PRODUCTS.find(p=>p.id===l.id).price*l.qty, 0);
+  const sub = basket.reduce((t,l)=>t + priceOf(PRODUCTS.find(p=>p.id===l.id), l.size)*l.qty, 0);
   const del = sub === 0 || sub >= DELIVERY.freeOver ? 0 : DELIVERY.fee;
   return { sub, del, tot: sub + del };
 }
@@ -295,7 +295,7 @@ function drawBasket() {
   document.getElementById("basketBtn").textContent = `Basket (${n})`;
   document.getElementById("lines").innerHTML = basket.length ? basket.map((l,i)=>{ const p=PRODUCTS.find(x=>x.id===l.id);
     return `<div class="line">${mockup(p,l.colour,l.design)}<div><b>${p.name}</b><small>${DESIGNS[l.design].label} · ${COLOURS[l.colour].label} · ${l.size}</small>
-    <div class="qty"><button type="button" data-q="${i}" data-d="-1">−</button>${l.qty}<button type="button" data-q="${i}" data-d="1">+</button></div></div><b>${money(p.price*l.qty)}</b></div>`; }).join("") : `<p class="note">Your basket is empty.</p>`;
+    <div class="qty"><button type="button" data-q="${i}" data-d="-1">−</button>${l.qty}<button type="button" data-q="${i}" data-d="1">+</button></div></div><b>${money(priceOf(p,l.size)*l.qty)}</b></div>`; }).join("") : `<p class="note">Your basket is empty.</p>`;
   const t = totals();
   document.getElementById("sub").textContent = money(t.sub);
   document.getElementById("del").textContent = t.sub ? (t.del ? money(t.del) : "Free") : "–";

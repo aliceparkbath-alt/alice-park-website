@@ -112,7 +112,15 @@ function tote(fill) {
   </g>`;
 }
 
+function canvasShape(fill) {
+  return `<g transform="translate(0 6)">
+  <rect x="94" y="40" width="212" height="300" fill="${fill}" stroke="${shade(fill, COLOURS_DARK(fill) ? 30 : -28)}" stroke-width="2"/>
+  <path d="M306 40 L318 50 L318 350 L306 340 Z" fill="${shade(fill, COLOURS_DARK(fill) ? 18 : -22)}"/>
+  <path d="M94 340 L306 340 L318 350 L106 350 Z" fill="${shade(fill, COLOURS_DARK(fill) ? 10 : -30)}"/>
+  </g>`;
+}
 const LAYOUT = {
+  canvas: () => ({ cx: 200, cy: 196, w: 150 }),
   tee: (o) => ({ cx: 200, cy: o.kids ? 205 : 190, w: o.kids ? 98 : 120 }),
   hoodie: () => ({ cx: 200, cy: 222, w: 112 }),
   sweat: () => ({ cx: 200, cy: 196, w: 120 }),
@@ -124,7 +132,7 @@ const LAYOUT = {
   travel: () => ({ cx: 190, cy: 250, w: 92 }),
   tote: () => ({ cx: 200, cy: 270, w: 150 }),
 };
-const SHAPES = { tee, hoodie, sweat, gilet, cap, beanie, mug, enamel, travel, tote };
+const SHAPES = { canvas: canvasShape, tee, hoodie, sweat, gilet, cap, beanie, mug, enamel, travel, tote };
 
 export function mockup(p, colourKey, designKey, bg = "#f1ebe1") {
   const c = COLOURS[colourKey] || COLOURS.white;

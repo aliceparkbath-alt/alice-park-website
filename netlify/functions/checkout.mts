@@ -1,7 +1,7 @@
 // POST /api/checkout  { items: [{ id, design, colour, size, qty }] }
 // Validates the basket against the catalogue and opens a Stripe Checkout session.
 import type { Config, Context } from "@netlify/functions";
-import { PRODUCTS, DESIGNS, COLOURS, DELIVERY } from "../../shop/catalogue.mjs";
+import { PRODUCTS, DESIGNS, COLOURS, DELIVERY, priceOf } from "../../shop/catalogue.mjs";
 
 type Item = { id: string; design: string; colour: string; size: string; qty: number };
 
@@ -34,12 +34,13 @@ export default async (req: Request, context: Context) => {
     if (!p || !p.designs.includes(it.design) || !p.colours.includes(it.colour) || !p.sizes.includes(it.size)) {
       return Response.json({ error: "Something in your basket has changed. Please remove it and add it again." }, { status: 400 });
     }
-    subtotal += p.price * qty;
+    const unit = priceOf(p, it.size);
+    subtotal += unit * qty;
     lines.push({
       quantity: qty,
       price_data: {
         currency: "gbp",
-        unit_amount: p.price,
+        unit_amount: unit,
         product_data: { name: p.name, description: `${DESIGNS[it.design].label} · ${COLOURS[it.colour].label} · ${it.size}` },
       },
     });

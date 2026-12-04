@@ -62,10 +62,15 @@ async function pickVariant(p: any, colour: string, size: string) {
   return v.id as number;
 }
 
-function files(p: any, design: string, colour: string, site: string) {
+function files(p: any, design: string, colour: string, size: string, site: string) {
   const dark = DARK.has(colour);
   const url = artUrl(site, design, dark);
   const area = { area_width: 1800, area_height: 2400 };
+  if (p.shape === "canvas") {
+    const k = size.startsWith("12") ? "sq" : size.startsWith("16") ? "45" : "23";
+    const d = design === "seal" ? "d2-seal" : "d3-soul";
+    return { files: [{ type: "default", url: `${site}/brand/canvas/${d}-${colour === "white" ? "white" : "black"}-${k}.jpg` }] };
+  }
   switch (p.shape) {
     case "cap": case "beanie":
       return { files: [{ type: "embroidery_front", url }], options: [{ id: "thread_colors", value: THREADS[design]?.[dark ? "dark" : "light"] || [T.white] }] };
@@ -105,7 +110,7 @@ export default async (req: Request) => {
       const [id, design, colour, size, qty] = entry.split(":");
       const p = PRODUCTS.find((x) => x.id === id);
       if (!p) throw new Error(`Unknown product ${id}`);
-      items.push({ variant_id: await pickVariant(p, colour, size), quantity: Number(qty) || 1, name: p.name, ...files(p, design, colour, site) });
+      items.push({ variant_id: await pickVariant(p, colour, size), quantity: Number(qty) || 1, name: p.name, ...files(p, design, colour, size, site) });
     }
     const order = {
       external_id: String(s.id).replace(/[^A-Za-z0-9_-]/g, "").slice(-32),
