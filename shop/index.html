@@ -99,10 +99,52 @@ footer .travel{margin-top:14px;font-size:14px}
   .brand small{display:none}
   section{padding:60px 0}
 }
+/* ---- shop v2 ---- */
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.promise div{background:rgba(246,239,228,.08);border:1px solid rgba(246,239,228,.18);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.4}
+.promise b{display:block;font:500 17px/1.2 var(--serif);margin-bottom:4px;color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:500 14px var(--sans);cursor:pointer}
+.filters button.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:28px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pimg svg{display:block;width:100%;height:auto}
+.pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody h3{font-size:23px}
+.pbody .bl{color:var(--muted);font-size:14px;margin:0}
+.lbl{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:500 13px var(--sans);cursor:pointer}
+.chip.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px var(--orange)}
+.buyrow{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:6px}
+.buyrow select{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:15px var(--sans);background:#fff}
+.price{font:500 22px/1 var(--serif);color:var(--green)}
+.pbody .tag{position:static;display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--cream);color:var(--green);padding:6px 9px;border-radius:999px;margin-right:4px}
+.pbody .tag.o{background:var(--orange);color:#fff}
+.basket-btn{position:fixed;right:22px;bottom:22px;z-index:40;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:16px 22px;font:600 15px var(--sans);box-shadow:0 14px 30px -12px rgba(0,0,0,.4);cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(10,22,19,.5)}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.drawer h2{font-size:30px}
+.line{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.line svg{width:70px;height:auto;border-radius:10px}
+.line small{color:var(--muted);display:block}
+.qty{display:flex;gap:6px;align-items:center;margin-top:4px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:15px}
+.tot.big{font:500 22px var(--serif)}
+.fulfil label{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0;cursor:pointer}
+.note{font-size:13px;color:var(--muted)}
+.uk{background:var(--cream);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.uk h2{font-size:clamp(28px,3.4vw,40px)}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(2,1fr)}.promise{grid-template-columns:repeat(2,1fr)}.uk{grid-template-columns:1fr}}
+@media (max-width:600px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <nav>
   <div class="wrap nav-in">
     <a href="/" class="brand" aria-label="Alice Park Café home">
@@ -117,16 +159,32 @@ footer .travel{margin-top:14px;font-size:14px}
   <div class="wrap">
     <span class="script">Take a bit of the park home</span>
     <h1>The Alice Park <em>shop.</em></h1>
-    <p>Mugs, tees, hats, our Clifton Coffee and a few gifts with soul. We're getting the shop ready now. Tap <b>Tell me</b> on anything you fancy and we'll let you know the moment it's in.</p>
-    <span class="soon"><i></i>Opening soon · online and at the counter</span>
+    <p>Tees, hoodies, hats and mugs in three designs, all with the cup. Every piece is printed to order and posted from the UK.</p>
+    <div class="promise">
+      <div><b>Printed &amp; posted in the UK</b>Every item is printed in the West Midlands and posted to your door.</div>
+      <div><b>No overseas shipping</b>Nothing flies in from abroad. It goes from the printer straight to you.</div>
+      <div><b>Organic cotton</b>Most of our clothing is 100% organic cotton from Stanley/Stella.</div>
+      <div><b>Printed to order</b>No waste and no warehouse full of stock. We only make what you buy.</div>
+    </div>
   </div>
   <img src="/logo-cream.png" alt="" class="bigcup">
 </header>
 
 <section>
   <div class="wrap">
-    <span class="eyebrow">The first drop</span>
-    <div class="grid" id="grid"></div>
+    <span class="eyebrow">Shop the range</span>
+    <div class="filters" id="filters"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note" style="margin-top:22px">Delivery £4.95 per order, <b>free on orders over £75</b>. Printed to order and usually with you in 5–8 working days. Product pictures are illustrations: colours on screen may differ slightly from the real thing.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="uk">
+      <div><span class="eyebrow">Alice Club members</span><h2>Members get <span class="script" style="color:var(--orange)">10% off.</span></h2><p class="note" style="font-size:15px">Join the free Alice Club at the café or on our homepage and we'll send you your members' code. Type it in at checkout.</p></div>
+      <div><a class="btn btn-dark" href="/#club">Join the Alice Club</a></div>
+    </div>
   </div>
 </section>
 
@@ -134,9 +192,9 @@ footer .travel{margin-top:14px;font-size:14px}
   <div class="wrap">
     <div class="interest">
       <div>
-        <span class="eyebrow">Be first in line</span>
-        <h2>Want one? <span class="script">Shout.</span></h2>
-        <p>Leave your name and email, pick what you're after, and we'll tell you when it lands, before anyone else. No spam, just the shop news.</p>
+        <span class="eyebrow">Stay in the loop</span>
+        <h2>New drops? <span class="script">We'll shout.</span></h2>
+        <p>Leave your name and email and we'll tell you about new designs and limited runs before anyone else.</p>
       </div>
       <form id="shopForm" name="shop-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="shop-interest">
@@ -146,10 +204,8 @@ footer .travel{margin-top:14px;font-size:14px}
         <input id="si-name" type="text" name="name" autocomplete="given-name" required>
         <label for="si-email">Email</label>
         <input id="si-email" type="email" name="email" autocomplete="email" required>
-        <label>I'm interested in</label>
-        <div class="chips" id="chips"></div>
-        <label class="consent"><input type="checkbox" name="consent" value="yes" required> Yes, email me when the Alice Park shop opens. I can unsubscribe any time.</label>
-        <div style="margin-top:22px"><button class="btn btn-orange" type="submit">Tell me when it's ready</button></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> Yes, email me about Alice Park shop news. I can unsubscribe any time.</label>
+        <div style="margin-top:22px"><button class="btn btn-orange" type="submit">Keep me posted</button></div>
         <p class="msg" id="shopMsg" role="status"></p>
       </form>
     </div>
@@ -163,64 +219,118 @@ footer .travel{margin-top:14px;font-size:14px}
   </div>
 </footer>
 
-<script>
-// Product list: edit names, blurbs and prices here. Set price to e.g. "£12" when known.
-const ico = {
-  mug:'<svg viewBox="0 0 100 100"><path d="M22 30h46v34a16 16 0 0 1-16 16H38a16 16 0 0 1-16-16z" fill="#c8612b"/><path d="M68 40h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#c8612b" stroke-width="7"/><path d="M34 14c-4 5 4 7 0 12M46 12c-4 6 4 8 0 14M58 14c-4 5 4 7 0 12" stroke="#16302a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
-  tee:'<svg viewBox="0 0 100 100"><path d="M34 14l-22 12 8 18 10-5v47h40V39l10 5 8-18-22-12c-2 7-8 11-16 11s-14-4-16-11z" fill="#16302a"/><path d="M41 52a9 9 0 0 0 18 0" fill="none" stroke="#f6efe4" stroke-width="4" stroke-linecap="round"/><circle cx="63" cy="48" r="3" fill="none" stroke="#f6efe4" stroke-width="2.5"/></svg>',
-  hat:'<svg viewBox="0 0 100 100"><path d="M18 62c0-22 14-36 32-36s32 14 32 36z" fill="#16302a"/><path d="M14 62h66c6 0 10 3 10 7H14z" fill="#c8612b"/><circle cx="50" cy="25" r="4" fill="#c8612b"/></svg>',
-  coffee:'<svg viewBox="0 0 100 100"><path d="M28 22h44l4 62H24z" fill="#16302a"/><path d="M28 22l6-8h32l6 8" fill="#2b5446"/><ellipse cx="50" cy="52" rx="10" ry="14" fill="#c8612b"/><path d="M50 40c-4 8 4 16 0 24" stroke="#16302a" stroke-width="3" fill="none"/></svg>',
-  pen:'<svg viewBox="0 0 100 100"><rect x="44" y="12" width="12" height="62" rx="5" fill="#16302a"/><path d="M44 74h12l-6 16z" fill="#c8612b"/><rect x="56" y="18" width="4" height="22" rx="2" fill="#c8612b"/></svg>',
-  cal:'<svg viewBox="0 0 100 100"><rect x="16" y="22" width="68" height="62" rx="8" fill="#fff" stroke="#16302a" stroke-width="5"/><path d="M16 38h68" stroke="#16302a" stroke-width="5"/><path d="M34 14v14M66 14v14" stroke="#c8612b" stroke-width="6" stroke-linecap="round"/><g fill="#c8612b"><rect x="28" y="48" width="10" height="9" rx="2"/><rect x="45" y="48" width="10" height="9" rx="2"/><rect x="62" y="48" width="10" height="9" rx="2"/><rect x="28" y="64" width="10" height="9" rx="2"/><rect x="45" y="64" width="10" height="9" rx="2" fill="#16302a"/></g></svg>',
-  card:'<svg viewBox="0 0 100 100"><rect x="12" y="24" width="76" height="52" rx="5" fill="#fff" stroke="#16302a" stroke-width="5"/><path d="M50 30v40" stroke="#16302a" stroke-width="2.5" stroke-dasharray="4 4"/><rect x="64" y="32" width="16" height="18" rx="2" fill="#c8612b"/><path d="M22 40h20M22 50h16M56 58h24M56 66h18" stroke="#16302a" stroke-width="3" stroke-linecap="round"/></svg>',
-  voucher:'<svg viewBox="0 0 100 100"><rect x="12" y="28" width="76" height="46" rx="8" fill="#c8612b"/><path d="M12 44h76" stroke="#16302a" stroke-width="7"/><path d="M50 28v46" stroke="#16302a" stroke-width="7"/><path d="M50 28c-8-14-24-10-18 0 3 4 18 0 18 0zM50 28c8-14 24-10 18 0-3 4-18 0-18 0z" fill="none" stroke="#16302a" stroke-width="5" stroke-linejoin="round"/></svg>',
-  heart:'<svg viewBox="0 0 100 100"><path d="M26 40h40v24a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14z" fill="#16302a"/><path d="M66 46h5a8 8 0 0 1 0 16h-5" fill="none" stroke="#16302a" stroke-width="6"/><path d="M46 34c-6-10-20-4-14 6l14 12 14-12c6-10-8-16-14-6z" fill="#c8612b"/></svg>'
-};
-const products = [
-  {id:'mug', name:'Orange Alice mug', blurb:'The orange ceramic cup from behind the counter, with the green cup logo. Built for flat whites at home.', price:'', icon:'mug', photo:'/cups.jpg'},
-  {id:'tee', name:'Alice Park T-shirt', blurb:'Soft black tee with the cup logo. The one the team wear.', price:'', icon:'tee'},
-  {id:'hat', name:'Alice Park hat', blurb:'For dog walks in all weathers. Logo stitched on the front.', price:'', icon:'hat'},
-  {id:'coffee', name:'Clifton Coffee beans', blurb:'The same beans we pour every day, roasted in Bristol. Whole bean or ground for your machine.', price:'', icon:'coffee', tag:'Café favourite'},
-  {id:'calendar', name:'Alice Park calendar', blurb:'Twelve months of the park, the terrace and the Park Pack dogs.', price:'', icon:'cal'},
-  {id:'postcards', name:'Postcards', blurb:'A set of park scenes from blossom to fire pits. Send a bit of Bath.', price:'', icon:'card'},
-  {id:'pens', name:'Alice Park pens', blurb:'Green and orange, made for crosswords at the chatty table.', price:'', icon:'pen'},
-  {id:'voucher', name:'Gift vouchers', blurb:'Coffee, breakfast or a whole afternoon tea. Any amount, and the perfect present for someone who loves the park.', price:'', icon:'voucher', tag:'Great gift', o:true},
-  {id:'payitforward', name:'Pay it forward', blurb:'Buy a coffee or a meal for someone who needs one. We pass it on, no questions asked.', price:'', icon:'heart', tag:'Do some good', o:true}
-];
-const grid=document.getElementById('grid'), chips=document.getElementById('chips');
-products.forEach(p=>{
-  const pic = p.photo ? `<div class="pic photo" style="background-image:url('${p.photo}')">` : `<div class="pic">${ico[p.icon]}`;
-  grid.insertAdjacentHTML('beforeend',`
-  <article class="card">
-    ${pic}${p.tag?`<span class="tag${p.o?' o':''}">${p.tag}</span>`:''}</div>
-    <div class="body">
-      <h3>${p.name}</h3><p>${p.blurb}</p>
-      <div class="row"><span class="price">${p.price||'<small>Price coming soon</small>'}</span>
-      <button class="notify" type="button" data-id="${p.id}">Tell me</button></div>
-    </div>
-  </article>`);
-  chips.insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${p.name}" class="chipbox" id="chip-${p.id}"><span>${p.name}</span></label>`);
-});
-grid.addEventListener('click',e=>{
-  const b=e.target.closest('.notify'); if(!b) return;
-  const c=document.getElementById('chip-'+b.dataset.id); c.checked=true; b.classList.add('on'); b.textContent='Added ✓';
-  document.getElementById('interest').scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>document.getElementById('si-name').focus({preventScroll:true}),600);
-});
-document.getElementById('shopForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const f=e.target, m=document.getElementById('shopMsg');
-  document.getElementById('si-items').value=[...document.querySelectorAll('.chipbox:checked')].map(c=>c.value).join(', ');
-  const data=new URLSearchParams();
-  for(const [k,v] of new FormData(f)) data.append(k,v);
-  try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});
-    if(!r.ok) throw 0;
-    m.className='msg ok'; m.textContent="Lovely, you're on the list. We'll be in touch when the shop opens.";
-    f.reset(); document.querySelectorAll('.notify.on').forEach(b=>{b.classList.remove('on');b.textContent='Tell me'});
-  }catch{
-    m.className='msg err'; m.textContent="Sorry, that didn't go through. Please try again, or email hello@alicepark.co.uk.";
+<button class="basket-btn" id="basketBtn" type="button">Basket (0)</button>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-label="Your basket">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your basket</h2><button class="chip" data-close type="button">Close</button></div>
+    <div id="lines"></div>
+    <div class="tot"><span>Subtotal</span><span id="sub">£0</span></div>
+    <div class="tot"><span>Delivery</span><span id="del">£4.95</span></div>
+    <div class="tot big"><span>Total</span><span id="tot">£0</span></div>
+    <p class="note" id="freeNote"></p>
+    <p class="note">Alice Club member? Add your code at the next step for 10% off.</p>
+    <button class="btn btn-orange" id="checkout" type="button" style="justify-content:center">Checkout securely</button>
+    <p class="msg" id="coMsg" role="status"></p>
+    <p class="note">Payments by Stripe. Printed &amp; posted in the UK.</p>
+  </div>
+</div>
+
+<script type="module">
+import { PRODUCTS, COLOURS, DESIGNS, DELIVERY, money } from "/shop/catalogue.mjs";
+import { mockup } from "/shop/mockups.mjs";
+
+const state = {}; // per product: {design, colour, size}
+const store = { get(){ try{return JSON.parse(localStorage.getItem("ap-basket")||"[]")}catch{return []} }, set(v){ try{localStorage.setItem("ap-basket",JSON.stringify(v))}catch{} } };
+let basket = store.get();
+
+const FILTERS = [["all","Everything"],["clothing","Clothing"],["hats","Hats"],["kids","Kids"],["mugs","Mugs & more"]];
+const group = (p) => ["cap","beanie"].includes(p.shape) ? "hats" : p.kids ? "kids" : ["mug","enamel","travel","tote"].includes(p.shape) ? "mugs" : "clothing";
+let filter = "all";
+
+function card(p) {
+  const s = state[p.id] ||= { design: p.designs[0], colour: p.colours[0], size: p.sizes.length === 1 ? p.sizes[0] : "" };
+  const tags = (p.tags||[]).map(t => `<span class="tag${t==="statement"?" o":""}">${t}</span>`).join("");
+  const sizeSel = p.sizes.length === 1 ? `<span class="note" style="flex:1">${p.sizes[0]}</span>` :
+    `<select data-size aria-label="Size"><option value="">Choose size</option>${p.sizes.map(z=>`<option${z===s.size?" selected":""}>${z}</option>`).join("")}</select>`;
+  return `<article class="pcard" data-id="${p.id}">
+    <div class="pimg">${mockup(p, s.colour, s.design)}</div>
+    <div class="pbody">
+      <div>${tags}</div>
+      <h3>${p.name}</h3><p class="bl">${p.blurb}</p>
+      <span class="lbl">Design</span><div class="chips">${p.designs.map(d=>`<button type="button" class="chip${d===s.design?" on":""}" data-design="${d}">${DESIGNS[d].label}</button>`).join("")}</div>
+      ${p.colours.length>1?`<span class="lbl">Colour: ${COLOURS[s.colour].label}</span><div class="chips">${p.colours.map(c=>`<button type="button" class="sw${c===s.colour?" on":""}" data-colour="${c}" style="background:${COLOURS[c].hex}" aria-label="${COLOURS[c].label}"></button>`).join("")}</div>`:""}
+      <div class="buyrow"><span class="price">${money(p.price)}</span>${sizeSel}<button type="button" class="btn btn-dark" data-add style="padding:12px 18px">Add</button></div>
+    </div></article>`;
+}
+function render() {
+  document.getElementById("filters").innerHTML = FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" class="${k===filter?"on":""}">${l}</button>`).join("");
+  document.getElementById("pgrid").innerHTML = PRODUCTS.filter(p => filter==="all" || group(p)===filter).map(card).join("");
+}
+document.getElementById("filters").addEventListener("click", e => { const b=e.target.closest("[data-f]"); if(!b) return; filter=b.dataset.f; render(); });
+document.getElementById("pgrid").addEventListener("click", e => {
+  const el = e.target.closest("[data-design],[data-colour],[data-add]"); if(!el) return;
+  const cardEl = el.closest(".pcard"), p = PRODUCTS.find(x=>x.id===cardEl.dataset.id), s = state[p.id];
+  if (el.dataset.design) s.design = el.dataset.design;
+  if (el.dataset.colour) s.colour = el.dataset.colour;
+  if (el.hasAttribute("data-add")) {
+    const sel = cardEl.querySelector("[data-size]"); if (sel) s.size = sel.value;
+    if (!s.size) { sel.focus(); sel.style.borderColor = "#c8612b"; return; }
+    const key = [p.id,s.design,s.colour,s.size].join("|");
+    const ex = basket.find(l=>l.key===key); ex ? ex.qty++ : basket.push({ key, id:p.id, design:s.design, colour:s.colour, size:s.size, qty:1 });
+    store.set(basket); drawBasket(); openDrawer(); return;
   }
+  const sel = cardEl.querySelector("[data-size]"); if (sel) s.size = sel.value;
+  cardEl.outerHTML = card(p);
+});
+document.getElementById("pgrid").addEventListener("change", e => { if(e.target.matches("[data-size]")){ const p=PRODUCTS.find(x=>x.id===e.target.closest(".pcard").dataset.id); state[p.id].size=e.target.value; e.target.style.borderColor=""; } });
+
+function totals() {
+  const sub = basket.reduce((t,l)=>t + PRODUCTS.find(p=>p.id===l.id).price*l.qty, 0);
+  const del = sub === 0 || sub >= DELIVERY.freeOver ? 0 : DELIVERY.fee;
+  return { sub, del, tot: sub + del };
+}
+function drawBasket() {
+  const n = basket.reduce((t,l)=>t+l.qty,0);
+  document.getElementById("basketBtn").textContent = `Basket (${n})`;
+  document.getElementById("lines").innerHTML = basket.length ? basket.map((l,i)=>{ const p=PRODUCTS.find(x=>x.id===l.id);
+    return `<div class="line">${mockup(p,l.colour,l.design)}<div><b>${p.name}</b><small>${DESIGNS[l.design].label} · ${COLOURS[l.colour].label} · ${l.size}</small>
+    <div class="qty"><button type="button" data-q="${i}" data-d="-1">−</button>${l.qty}<button type="button" data-q="${i}" data-d="1">+</button></div></div><b>${money(p.price*l.qty)}</b></div>`; }).join("") : `<p class="note">Your basket is empty.</p>`;
+  const t = totals();
+  document.getElementById("sub").textContent = money(t.sub);
+  document.getElementById("del").textContent = t.sub ? (t.del ? money(t.del) : "Free") : "–";
+  document.getElementById("tot").textContent = money(t.tot);
+  document.getElementById("freeNote").textContent = t.sub && t.sub < DELIVERY.freeOver ? `Spend ${money(DELIVERY.freeOver - t.sub)} more for free delivery.` : t.sub ? "You've got free delivery." : "";
+}
+document.getElementById("lines").addEventListener("click", e => { const b=e.target.closest("[data-q]"); if(!b) return; const l=basket[+b.dataset.q]; l.qty+= +b.dataset.d; if(l.qty<1) basket.splice(+b.dataset.q,1); store.set(basket); drawBasket(); });
+const drawer = document.getElementById("drawer");
+const openDrawer = () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); };
+document.getElementById("basketBtn").onclick = openDrawer;
+drawer.addEventListener("click", e => { if (e.target.closest("[data-close]")) { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); } });
+
+document.getElementById("checkout").onclick = async () => {
+  const msg = document.getElementById("coMsg"); msg.className = "msg";
+  if (!basket.length) { msg.textContent = "Your basket is empty."; return; }
+  msg.textContent = "Taking you to secure checkout…";
+  try {
+    const r = await fetch("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ items: basket.map(({id,design,colour,size,qty})=>({id,design,colour,size,qty})) }) });
+    const j = await r.json().catch(()=>({}));
+    if (r.ok && j.url) { location.href = j.url; return; }
+    msg.className = "msg err"; msg.textContent = j.error || "Checkout isn't open just yet. Leave your email below and we'll tell you the moment it is.";
+  } catch { msg.className = "msg err"; msg.textContent = "Sorry, something went wrong. Please try again or email hello@alicepark.co.uk."; }
+};
+
+if (new URLSearchParams(location.search).get("paid") === "1") { basket = []; store.set(basket);
+  document.querySelector(".head .wrap").insertAdjacentHTML("afterbegin", `<div style="background:#c8612b;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:22px;font-weight:600">Thank you, your order is in! We'll email you a receipt now and tracking once it's posted. Printed &amp; posted in the UK.</div>`); }
+render(); drawBasket();
+
+document.getElementById("shopForm").addEventListener("submit", async e => {
+  e.preventDefault(); const f=e.target, m=document.getElementById("shopMsg");
+  document.getElementById("si-items").value = basket.map(l=>l.id).join(", ");
+  const data = new URLSearchParams(); for (const [k,v] of new FormData(f)) data.append(k,v);
+  try { const r = await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()}); if(!r.ok) throw 0;
+    m.className="msg ok"; m.textContent="Lovely, you're on the list."; f.reset();
+  } catch { m.className="msg err"; m.textContent="Sorry, that didn't go through. Please try again, or email hello@alicepark.co.uk."; }
 });
 </script>
 </body>

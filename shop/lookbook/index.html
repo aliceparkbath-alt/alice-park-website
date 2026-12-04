@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookbook — Alice Park shop</title>
+<link rel="icon" href="/favicon.png">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:#fbf7f1;color:#1b1b18}
+header{background:#16302a;color:#f6efe4;padding:40px 28px}
+header h1{font:300 44px/1.1 'Fraunces',serif;margin:0}
+header p{opacity:.8;max-width:60ch}
+section{padding:30px 28px;border-bottom:1px solid rgba(22,48,42,.12)}
+h2{font:500 26px 'Fraunces',serif;margin:0 0 4px}
+.meta{color:#6b6a62;font-size:14px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(22,48,42,.12)}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;padding:8px 12px;color:#444}
+</style>
+</head>
+<body>
+<header><h1>Alice Park shop: lookbook</h1><p>Every product in every design, in each colour we offer. All printed &amp; posted in the UK.</p></header>
+<main id="m"></main>
+<script type="module">
+import { PRODUCTS, COLOURS, DESIGNS, money } from "/shop/catalogue.mjs";
+import { mockup } from "/shop/mockups.mjs";
+const m = document.getElementById("m");
+for (const p of PRODUCTS) {
+  let figs = "";
+  for (const d of p.designs) for (const c of p.colours)
+    figs += `<figure>${mockup(p, c, d)}<figcaption>${DESIGNS[d].label} · ${COLOURS[c].label}</figcaption></figure>`;
+  m.insertAdjacentHTML("beforeend", `<section><h2>${p.name}</h2><div class="meta">${money(p.price)} · ${p.blurb}</div><div class="row">${figs}</div></section>`);
+}
+</script>
+</body>
+</html>
